@@ -88,7 +88,7 @@ header .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-blo
 </style>
 <header><div class="wrap">
   <div class="logo">رادار <b>التداول</b> <span id="conn" class="dot" title="الاتصال"></span></div>
-  <button id="lockBtn" title="قفل الموقع" style="padding:6px 10px">قفل</button>
+  <button id="lockBtn" title="قفل الموقع" style="padding:6px 10px">قفل</button><button id="rkBtn" class="on" type="button">ركن الصواريخ ↗</button>
   <input id="sym" list="symlist" value="BTCUSDT" style="width:140px" aria-label="العملة" autocomplete="off"><datalist id="symlist"></datalist>
   <select id="mkt" aria-label="السوق"><option value="f">فيوتشرز USDT-M</option><option value="s">سبوت</option></select>
   <div class="row" id="modes"><button data-m="scalp">سكالب</button><button data-m="swing" class="on">سوينج</button></div>
@@ -316,8 +316,8 @@ nav.tabs .scroll{display:flex;gap:6px}nav.tabs button{flex:none;white-space:nowr
 <section class="sec" id="t-news">
   <div class="grid2">
     <div class="card" style="grid-column:1/-1;border-color:var(--a)"><div class="row" style="justify-content:space-between"><h3 style="margin:0">تحليل الأخبار بالذكاء الاصطناعي</h3><span id="aiWhen" class="mu" style="font-size:12.5px"></span></div>
-      <div class="row" style="margin-top:10px"><input id="aiKey" type="password" placeholder="مفتاح Gemini API" autocomplete="off" style="flex:1;min-width:200px"><input id="aiModel" value="gemini-2.5-flash" style="width:170px" aria-label="الموديل"><label class="row" style="font-size:13.5px"><input id="aiWeb" type="checkbox" checked style="min-height:0;width:16px;height:16px"> يدوّر على النت كمان</label><button id="aiRun" class="on">حلّل أخبار العملة</button></div>
-      <p class="mu" style="font-size:12.5px;margin:6px 0 0">المفتاح ببلاش من aistudio.google.com ← Get API key. بيتحفظ على جهازك بس، وبيتبعت لجوجل بس.</p>
+      <div class="row" style="margin-top:10px"><input id="aiKey" type="password" placeholder="مفتاح Claude API" autocomplete="off" style="flex:1;min-width:200px"><select id="aiModel" style="width:190px" aria-label="الموديل"><option value="claude-haiku-5-5">سريع: Haiku 5.5</option><option value="claude-opus-5-6">عميق: Opus 5.6</option></select><label class="row" style="font-size:13.5px"><input id="aiWeb" type="checkbox" checked style="min-height:0;width:16px;height:16px"> يدوّر على النت كمان</label><button id="aiRun" class="on">حلّل أخبار العملة</button></div>
+      <p class="mu" style="font-size:12.5px;margin:6px 0 0">المفتاح من platform.claude.com، وبيتحاسب لوحده غير اشتراك Claude. نفس المفتاح بيشتغل في ركن الصواريخ. بيتحفظ على جهازك بس، وبيتبعت لـ Anthropic بس.</p>
       <div id="aiOut" style="margin-top:10px;line-height:1.8"></div></div>
     <div class="card news"><div class="row" style="justify-content:space-between"><h3 style="margin:0">أخبار الكريبتو المؤثرة</h3><span id="newsSent" class="pill">—</span></div><div id="newsL" class="feed" style="max-height:640px"></div></div>
     <div class="card"><h3>الأجندة الاقتصادية (فيدرالي، تضخم، وظائف…)</h3><div id="calBox" style="height:560px"></div></div>
@@ -1298,15 +1298,17 @@ $('slEval').onclick = () => { $('slEval').disabled = true; evalLog().finally(() 
 $('slClear').onclick = () => { if ($('slClear').dataset.sure) { SL = []; store.set('tr_siglog', SL); renderSL(); delete $('slClear').dataset.sure; $('slClear').textContent = 'امسح السجل'; } else { $('slClear').dataset.sure = 1; $('slClear').textContent = 'متأكد؟ دوس تاني'; } };
 setTimeout(evalLog, 8000); setInterval(evalLog, 5 * 60000);
 
-/* ---------- AI news analysis (Gemini) ---------- */
-let AIS = store.get('tr_ai', {}); const AIK = store.get('tr_aikey', { key: '', model: 'gemini-2.5-flash', web: true });
-$('aiKey').value = AIK.key || ''; $('aiModel').value = AIK.model || 'gemini-2.5-flash'; $('aiWeb').checked = AIK.web !== false;
-['aiKey', 'aiModel', 'aiWeb'].forEach(k => $(k).addEventListener('change', () => { AIK.key = $('aiKey').value.trim(); AIK.model = $('aiModel').value.trim() || 'gemini-2.5-flash'; AIK.web = $('aiWeb').checked; store.set('tr_aikey', AIK); }));
+/* ---------- AI news analysis (Claude) ---------- */
+let AIS = store.get('tr_ai', {}); try { localStorage.removeItem('tr_aikey'); } catch (e) { } /* old Gemini key */
+const AIK = store.get('tr_aicfg', { model: 'claude-haiku-5-5', web: true }); try { AIK.key = localStorage.getItem('rk_claude_key') || ''; } catch (e) { }
+const saveAIK = () => { try { AIK.key ? localStorage.setItem('rk_claude_key', AIK.key) : localStorage.removeItem('rk_claude_key'); } catch (e) { } store.set('tr_aicfg', { model: AIK.model, web: AIK.web }); };
+$('aiKey').value = AIK.key || ''; $('aiModel').value = AIK.model; $('aiWeb').checked = AIK.web !== false;
+['aiKey', 'aiModel', 'aiWeb'].forEach(k => $(k).addEventListener('change', () => { AIK.key = $('aiKey').value.trim(); AIK.model = $('aiModel').value; AIK.web = $('aiWeb').checked; saveAIK(); }));
 const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^#{1,4}\s*(.+)$/gm, '<h3 style="color:var(--a);margin:12px 0 4px">$1</h3>').replace(/^\s*[-*•]\s+(.+)$/gm, '<div style="padding-inline-start:14px">• $1</div>').replace(/\n{2,}/g, '<br>').replace(/\n/g, '<br>');
 function showAI() { const a = AIS[st.sym]; if (!a) { $('aiOut').innerHTML = '<span class="mu">لسه مفيش تحليل للعملة دي.</span>'; $('aiWhen').textContent = ''; return; }
   $('aiWhen').textContent = `${st.sym} · ${new Date(a.at).toLocaleString('ar-EG')}`; $('aiOut').innerHTML = (NF(a.score) ? `<div class="row" style="margin-bottom:8px"><span class="pill ${a.score > 0 ? 'g' : a.score < 0 ? 'r' : ''}" style="font-size:15px">تأثير الأخبار: ${a.score > 0 ? '+' : ''}${a.score} من 5</span></div>` : '') + md(a.text) + (a.src && a.src.length ? '<div class="mu" style="font-size:12.5px;margin-top:8px">المصادر: ' + a.src.slice(0, 6).map(s => `<a href="${esc(s.uri)}" target="_blank" rel="noopener" style="color:var(--a)">${esc(s.title || 'رابط')}</a>`).join(' · ') + '</div>' : ''); }
-async function runAI() { const key = $('aiKey').value.trim(); if (!key) { $('aiOut').innerHTML = '<span class="y">حط مفتاح Gemini الأول. هتجيبه ببلاش من aistudio.google.com.</span>'; $('aiKey').focus(); return; }
-  AIK.key = key; store.set('tr_aikey', AIK); const coin = st.sym.replace(/USDT$|USDC$/, ''); $('aiRun').disabled = true; $('aiOut').innerHTML = '<span class="mu">بجمع الأخبار وبحلل… (ممكن ياخد 20–40 ثانية)</span>';
+async function runAI() { const key = $('aiKey').value.trim(); if (!key) { $('aiOut').innerHTML = '<span class="y">حط مفتاح Claude الأول. هتجيبه من platform.claude.com.</span>'; $('aiKey').focus(); return; }
+  AIK.key = key; saveAIK(); const coin = st.sym.replace(/USDT$|USDC$/, ''); $('aiRun').disabled = true; $('aiOut').innerHTML = '<span class="mu">بجمع الأخبار وبحلل… (ممكن ياخد 20–40 ثانية)</span>';
   let heads = []; try { const d = await getJ('https://min-api.cryptocompare.com/data/v2/news/?lang=EN&sortOrder=latest'); heads = (d.Data || []).filter(it => new RegExp('\\b' + coin + '\\b', 'i').test(it.title + ' ' + it.categories) || MACRO.test(it.title)).slice(0, 25).map(it => `- [${new Date(it.published_on * 1000).toISOString().slice(0, 16)}] ${it.title}`); } catch (e) { }
   const X = st.X, I = X && X.I, i = X ? X.B.length - 1 : 0, c = st.cur;
   const ctx = [`العملة: ${st.sym} (${st.mkt === 'f' ? 'فيوتشرز' : 'سبوت'})، السعر ${fp(st.price)}`, `تغير 24 ساعة: ${$('chg').textContent}، التمويل: ${$('fund').textContent}، الخوف والطمع: ${$('fng').textContent}`,
@@ -1329,17 +1331,18 @@ SCORE: رقم صحيح من -5 (سلبي جداً) لـ +5 (إيجابي جدا�
 ## هل الأخبار في صف ${c ? 'الصفقة الحالية' : 'الشراء ولا البيع'}؟
 سطر واحد.
 متخترعش أخبار. لو مش متأكد من حاجة قول كده. وده تحليل مش نصيحة استثمارية.`;
-  const call = async web => { const body = { contents: [{ parts: [{ text: prompt }] }] }; if (web) body.tools = [{ google_search: {} }];
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent($('aiModel').value.trim() || 'gemini-2.5-flash')}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) });
-    const j = await r.json(); if (!r.ok) throw new Error(j.error && j.error.message || r.status); return j; };
+  const call = async web => { const m = $('aiModel').value, body = { model: m, max_tokens: 8000, messages: [{ role: 'user', content: prompt }], output_config: { effort: m.includes('haiku') ? 'low' : 'medium' } }; if (web) body.tools = [{ type: 'web_search_20250305', name: 'web_search', max_uses: 4 }];
+    const go = async () => { const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify(body) }); const j = await r.json(); if (!r.ok) { const e = new Error(r.status === 401 ? 'المفتاح غلط أو ملغي' : (j.error && j.error.message) || r.status); e.s = r.status; throw e; } return j; };
+    try { return await go(); } catch (e) { if (e.s !== 400) throw e; delete body.output_config; return await go(); } };
   try { const useWeb = $('aiWeb').checked || !heads.length; let j; try { j = await call(useWeb); } catch (e) { if (!useWeb) throw e; j = await call(false); }
-    const cand = j.candidates && j.candidates[0]; let text = (cand && cand.content && cand.content.parts || []).map(p => p.text || '').join('').trim(); if (!text) throw new Error('الرد فاضي');
+    const parts_ = (j.content || []).filter(p => p.type === 'text'); let text = parts_.map(p => p.text || '').join('').trim(); if (!text) throw new Error('الرد فاضي');
     const m = text.match(/SCORE:\s*([+-]?\d+)/i); const score = m ? Math.max(-5, Math.min(5, +m[1])) : null; text = text.replace(/SCORE:.*\n?/i, '').trim();
-    const src = ((cand.groundingMetadata && cand.groundingMetadata.groundingChunks) || []).map(g => g.web).filter(Boolean);
+    const seen = new Set(), src = parts_.flatMap(p => p.citations || []).filter(c => /^https?:/.test(c.url || '') && !seen.has(c.url) && seen.add(c.url)).map(c => ({ uri: c.url, title: c.title }));
     AIS[st.sym] = { at: Date.now(), text, score, src }; const ks = Object.keys(AIS); if (ks.length > 30) delete AIS[ks[0]]; store.set('tr_ai', AIS); showAI(); gradeSignal();
-  } catch (e) { $('aiOut').innerHTML = `<span class="r">مقدرتش أكمل التحليل: ${esc(e.message)}</span><br><span class="mu">اتأكد إن المفتاح صح، أو جرّب موديل تاني زي gemini-2.0-flash.</span>`; }
+  } catch (e) { $('aiOut').innerHTML = `<span class="r">مقدرتش أكمل التحليل: ${esc(e.message)}</span><br><span class="mu">اتأكد إن المفتاح صح وفيه رصيد، أو جرّب الموديل التاني.</span>`; }
   $('aiRun').disabled = false; }
 $('aiRun').onclick = runAI;
+$('rkBtn').onclick = () => { window.open('rockets.html', '_blank'); };
 $('aiQuick').onclick = () => { document.querySelector('#tabs [data-t="news"]').click(); document.getElementById('t-news').scrollIntoView({ behavior: 'smooth' }); runAI(); };
 
 /* ---------- Boot ---------- */

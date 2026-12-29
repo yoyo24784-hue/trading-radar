@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ركن الصواريخ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e15;--p:#111827;--p2:#172033;--ln:#243049;--ink:#e8eef8;--mu:#98a5bb;--g:#18c486;--r:#ff6072;--a:#35c2ff;--y:#ffc94d;--f:'IBM Plex Sans Arabic',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--f);overflow-x:clip}
+h1{font-size:21px;margin:0}h2{font-size:17px;margin:0 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:42px}
+button:hover{border-color:var(--a)}button.on{background:var(--a);color:#04121c;border-color:var(--a);font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font-size:16px;min-height:42px;width:100%}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.num{font-family:var(--m);direction:ltr;unicode-bidi:isolate}
+.g{color:var(--g)}.r{color:var(--r)}.mu{color:var(--mu)}.y{color:var(--y)}.a{color:var(--a)}
+.wrap{max-width:1200px;margin:0 auto;padding:12px;display:grid;gap:12px}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--ln);text-align:start;white-space:nowrap}th{color:var(--mu);font-weight:500}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;background:var(--p2);border:1px solid var(--ln)}
+#state{font-size:30px;font-weight:700;line-height:1.3}
+.gauge{padding:10px 0;border-bottom:1px solid var(--ln)}.gauge:last-child{border:0}
+.bar{height:8px;background:var(--p2);border-radius:9px;overflow:hidden;margin-top:6px;direction:ltr}.bar i{display:block;height:100%;transition:width .3s}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{display:grid;gap:4px;font-size:13.5px;color:var(--mu)}
+.kv{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:6px 14px}.kv b{text-align:end}
+.sm{font-size:13px}.warn{border-color:var(--y)}.stop{border-color:var(--r)}
+canvas{width:100%;height:230px;display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gate" class="wrap" hidden><div class="card"><h1>الركن مقفول</h1><p>افتح الموقع الأصلي، اكتب الباسورد، وادخل من زرار "ركن الصواريخ".</p><a class="a" href="index.html">روح للموقع</a></div></div>
+<main id="app" class="wrap" hidden>
+  <header class="row sp"><div><h1>ركن الصواريخ</h1><span id="conn" class="mu sm">بيتصل ببينانس…</span></div>
+    <div class="row"><button id="sound">فعّل التنبيه</button><a class="a sm" href="index.html">الموقع الأصلي</a></div></header>
+
+  <section class="card warn"><b class="y">وضع التدريب.</b> دخلتنا اتجربت على صواريخ آخر 10 أيام ولسه مكسبتش بعد الرسوم. الركن بيراقب ويسجل صفقات ورقية لحد ما نلاقي قاعدة تكسب.
+    <details><summary class="a" style="cursor:pointer;margin-top:6px">أرقام الاختبار</summary>
+    <div class="scroll"><table><tr><th>الدخول</th><th>صفقات</th><th>كسبت</th><th>متوسط الصفقة</th></tr>
+      <tr><td>لمس قمة قديمة، خروج نص الشمعة، ستوب 5%، دقيقتين</td><td class="num">120</td><td class="num">53%</td><td class="num r">-0.51%</td></tr>
+      <tr><td>نفسها بستوب 8% وربع ساعة</td><td class="num">119</td><td class="num">62%</td><td class="num r">-0.62%</td></tr>
+      <tr><td>الذيل: بعد نزول 3% من القمة، ستوب 8%</td><td class="num">112</td><td class="num">65%</td><td class="num r">-0.45%</td></tr>
+      <tr><td>القمة الأقل: بعد ارتداد فاشل، ستوب 8%</td><td class="num">85</td><td class="num">73%</td><td class="num r">-0.30%</td></tr>
+      <tr><td>لمس القمة بهدف 1 لـ 2، ستوب 5%، نص ساعة</td><td class="num">112</td><td class="num">31%</td><td class="num r">-1.31%</td></tr></table></div>
+    <p class="sm mu">بيانات بينانس، 29 ديسمبر 2026، 46 عملة. الرسوم والانزلاق متحسوبين بالتقدير. العينة صغيرة.</p></details></section>
+
+  <section class="card"><div class="row sp"><h2>الرادار</h2><span id="rSt" class="mu sm">بيسخن، محتاج 3 دقايق</span></div>
+    <div class="scroll"><table id="radar"></table></div>
+    <form id="symF" class="row" style="margin-top:10px"><input id="symI" placeholder="اكتب عملة، زي MAGMA" aria-label="العملة" style="flex:1"><button class="on">افتح</button></form></section>
+
+  <section class="card" id="focus"><div class="row sp"><div><h2 id="fSym" style="margin:0">—</h2><span id="fPx" class="num" style="font-size:22px"></span></div><div style="text-align:end"><div id="state" class="mu">—</div><span id="why" class="sm mu"></span></div></div>
+    <canvas id="ch" role="img" aria-label="شموع الدقيقة لآخر ساعة"></canvas>
+    <div id="alertBox"></div></section>
+
+  <div class="cols">
+    <section class="card"><h2>العدادات</h2><div id="gauges" class="mu">اختار عملة</div></section>
+    <section class="card"><h2>الخريطة: المحطة الجاية فين</h2><div class="scroll"><table id="map"></table></div><p class="mu sm">التصفيات تقدير من رافعات مشهورة، مش أماكن مؤكدة. حيطان الأوامر ممكن تتشال في ثانية.</p></section>
+  </div>
+
+  <div class="cols">
+    <section class="card" id="calcC"><h2>الحاسبة</h2>
+      <div class="f2"><label>الاتجاه<select id="cD"><option value="-1">بيع Sell</option><option value="1">شراء Buy</option></select></label><label>الرافعة<input id="cL" type="number" inputmode="numeric" value="10" min="1" max="20"></label>
+      <label>سعر الدخول<input id="cE" type="number" inputmode="decimal" step="any"></label><label>الستوب<input id="cS" type="number" inputmode="decimal" step="any"></label></div>
+      <button id="cFill" style="margin-top:8px;width:100%">املأ من العملة المفتوحة</button><div id="cOut" style="margin-top:12px"></div></section>
+    <section class="card" id="brk"><h2>فرامل اليوم</h2><div id="bOut"></div>
+      <div class="row" style="margin-top:10px"><input id="bV" type="number" inputmode="decimal" step="any" placeholder="نتيجة الصفقة بالدولار، زي -30 أو 25" style="flex:1" aria-label="نتيجة الصفقة"><button id="bAdd" class="on">سجل</button></div><button id="bUndo" style="margin-top:8px" hidden>امسح آخر نتيجة (متاح دقيقتين)</button>
+      <details style="margin-top:10px"><summary class="a" style="cursor:pointer">القواعد</summary><ul style="margin:6px 0;padding-inline-start:18px"><li>الصفقة بتخاطر بـ 30$ وهدفها 60$.</li><li>أول خسارة تقفل اليوم.</li><li>وصلت 60$ تقفل اليوم.</li><li>3 صفقات بالكتير.</li><li>المعزول بس، والـ 500$ برا متتلمسش.</li><li>الفيوتشر نزل لـ 200$؟ نقف ونراجع.</li></ul></details></section>
+  </div>
+
+  <div class="cols">
+    <section class="card"><h2>توقعي</h2><p class="mu sm" style="margin-top:0">السعر هيعمل أنهي 3% الأول؟ لو عينك أحسن من الحظ، هتعدي 50% بوضوح بعد 30 توقع.</p>
+      <div class="f2"><button id="gU">هيطلع 3% الأول</button><button id="gD">هينزل 3% الأول</button></div><div id="gOut" style="margin-top:10px"></div></section>
+    <section class="card"><h2>الصفقات الورقية</h2><p class="mu sm" style="margin-top:0">بيدخل لوحده بقاعدة "القمة الأقل" على كل صاروخ في الرادار، طول ما الصفحة مفتوحة. مخاطرة 25$ وهدف 1 لـ 2.</p><div id="pOut"></div></section>
+  </div>
+
+  <section class="card"><div class="row sp"><h2>اسأل Claude</h2><select id="aM" style="width:auto" aria-label="الموديل"><option value="claude-haiku-5-5">سريع: Haiku 5.5</option><option value="claude-opus-5-6">عميق: Opus 5.6</option></select></div>
+    <textarea id="aQ" rows="2" aria-label="سؤالك">حلل العملة دي دلوقتي: مين بيزق، وإيه الخطر على الـ sell، وأستنى إيه؟</textarea>
+    <div class="row" style="margin-top:8px"><button id="aGo" class="on">حلل هنا</button><button id="aFree">افتحها في تطبيق Claude</button></div>
+    <details style="margin-top:10px" id="keyD"><summary class="a" style="cursor:pointer">مفتاح "حلل هنا"</summary><p class="mu sm">المفتاح من platform.claude.com وبيتحاسب لوحده غير اشتراكك. بيتحفظ على الجهاز ده بس وبيتبعت لـ Anthropic بس. حط حد صرف صغير عليه من هناك. "افتحها في تطبيق Claude" مش محتاجة مفتاح.</p>
+      <div class="row"><input id="aK" type="password" autocomplete="off" placeholder="sk-ant-..." aria-label="مفتاح Claude" style="flex:1"><button id="aKs">احفظ</button><button id="aKd">امسح</button></div></details>
+    <div id="aOut" style="margin-top:12px;line-height:1.8"></div></section>
+  <p class="mu sm">أداة مراقبة وتدريب، مش نصيحة استثمارية، ومبتنفذش أي أوامر. الرافعة ممكن تخسرك المبلغ كله.</p>
+</main>
+<script>
+'use strict';
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id), API = 'https://fapi.binance.com';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const S = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+const fp = p => !Number.isFinite(+p) ? '—' : (+p).toFixed(p >= 1000 ? 2 : p >= 10 ? 3 : p >= 1 ? 4 : p >= 0.01 ? 5 : 7);
+const pc = (x, d = 1) => Number.isFinite(x) ? (x > 0 ? '+' : '') + (x * 100).toFixed(d) + '%' : '—';
+const fk = v => Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1e3 ? (v / 1e3).toFixed(0) + 'K' : (+v).toFixed(0);
+const usd = v => (v >= 0 ? '+' : '-') + '$' + Math.abs(v).toFixed(Math.abs(v) < 100 ? 1 : 0);
+let backoff = 0;
+async function J(p) { if (Date.now() < backoff) throw new Error('rate'); const c = new AbortController(), t = setTimeout(() => c.abort(), 9000); try { const r = await fetch(API + p, { signal: c.signal }); if (r.status === 429 || r.status === 418) { backoff = Date.now() + 90000; throw new Error('rate'); } if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } }
+const val = r => r.status === 'fulfilled' ? r.value : null;
+
+/* ---------- lock shared with the main site ---------- */
+const unlocked = (() => { try { return !localStorage.getItem('tr_lock') || localStorage.getItem('tr_lock') === 'null' || sessionStorage.getItem('tr_unl') === '1'; } catch (e) { return true; } })();
+$(unlocked ? 'app' : 'gate').hidden = false;
+
+/* ---------- sound ---------- */
+let actx = null, snd = false;
+function beep() { if (!snd) return; try { [0, .22].forEach(d => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = 900; g.gain.value = .1; o.connect(g); g.connect(actx.destination); o.start(actx.currentTime + d); o.stop(actx.currentTime + d + .14); }); navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch (e) { } }
+let wake = null; const keepOn = async () => { try { wake = await navigator.wakeLock.request('screen'); } catch (e) { } };
+$('sound').onclick = async () => { snd = !snd; if (snd) { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); try { await actx.resume(); } catch (e) { } keepOn(); beep(); } else if (wake) { wake.release().catch(() => { }); } $('sound').textContent = snd ? 'التنبيه شغال' : 'فعّل التنبيه'; $('sound').classList.toggle('on', snd); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && snd) keepOn(); });
+
+/* ---------- radar: every coin, every 3s ---------- */
+const H = {}, VOL = {}, RK = {}; let syms = null;
+const rocketsIn = K => { let n = 0, last = 0; for (let i = 2; i < K.length; i++) if (K[i].c / K[i - 2].o - 1 >= .08 && K[i].t - last >= 6e5) { n++; last = K[i].t; } return n; };
+const toK = a => a.map(x => ({ t: x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4], q: +x[7], net: 2 * x[10] - x[7] }));
+async function vols() { try { (await J('/fapi/v1/ticker/24hr')).forEach(x => VOL[x.symbol] = { q: +x.quoteVolume, ch: +x.priceChangePercent / 100 }); } catch (e) { } }
+async function loadSyms() { try { syms = new Set((await J('/fapi/v1/exchangeInfo')).symbols.filter(s => s.contractType === 'PERPETUAL' && s.quoteAsset === 'USDT' && s.status === 'TRADING').map(s => s.symbol)); } catch (e) { } }
+const ago = (h, ms) => { const t = Date.now() - ms; for (const x of h) if (x[0] >= t) return x[1]; return h[h.length - 1][1]; };
+async function radar() {
+  try { const now = Date.now(); for (const x of await J('/fapi/v1/ticker/price')) { const s = x.symbol; if (syms ? !syms.has(s) : !/^[A-Z0-9]+USDT$/.test(s)) continue; const h = H[s] = H[s] || []; h.push([now, +x.price]); while (h.length && h[0][0] < now - 185000) h.shift();
+      const m3 = h[h.length - 1][1] / h[0][1] - 1, v = VOL[s]; if (v && v.q > 3e6 && Math.abs(m3) >= .05 && !(RK[s] && now - RK[s].at < 6e5)) { RK[s] = { at: now, dir: Math.sign(m3), n: null, pk: +x.price }; beep(); if (m3 > 0) PAPER.arm(s, +x.price); J(`/fapi/v1/klines?symbol=${s}&interval=1m&limit=240`).then(k => { RK[s].n = rocketsIn(toK(k)); }).catch(() => { }); }
+      PAPER.tick(s, +x.price); GUESS.tick(s, +x.price); }
+    $('conn').textContent = 'متصل ببينانس · ' + new Date().toLocaleTimeString('en-GB'); $('conn').className = 'g sm'; drawRadar(); PAPER.draw();
+  } catch (e) { $('conn').textContent = e.message === 'rate' ? 'بينانس طلبت نهدي، هيرجع لوحده' : 'مفيش اتصال ببينانس، بيحاول تاني'; $('conn').className = 'r sm'; } setTimeout(radar, 3000); }
+function drawRadar() { const up = Object.values(H)[0]; const age = up ? Date.now() - up[0][0] : 0; $('rSt').textContent = age < 175000 ? `بيسخن، فاضل ${Math.ceil((180000 - age) / 1000)} ثانية` : `بيراقب ${Object.keys(H).length} عملة`;
+  const rows = Object.entries(H).filter(([s]) => VOL[s] && VOL[s].q > 3e6).map(([s, h]) => ({ s, m3: h[h.length - 1][1] / h[0][1] - 1, m1: h[h.length - 1][1] / ago(h, 60000) - 1, rk: RK[s] && Date.now() - RK[s].at < 18e5 ? RK[s] : null })).sort((a, b) => (!!b.rk - !!a.rk) || Math.abs(b.m3) - Math.abs(a.m3)).slice(0, 8);
+  $('radar').innerHTML = '<tr><th>العملة</th><th>3 دقايق</th><th>دقيقة</th><th>24 ساعة</th><th>الحالة</th></tr>' + rows.map(r => `<tr><td><button data-s="${esc(r.s)}">${esc(r.s.replace('USDT', ''))}</button></td><td class="num ${r.m3 > 0 ? 'g' : 'r'}">${pc(r.m3)}</td><td class="num ${r.m1 > 0 ? 'g' : 'r'}">${pc(r.m1)}</td><td class="num">${pc(VOL[r.s].ch, 0)}</td><td>${!r.rk ? '<span class="mu">عادي</span>' : r.rk.dir < 0 ? '<span class="r">وقعة</span>' : r.rk.n > 1 ? `<span class="r">صاروخ متكرر (${r.rk.n})</span>` : '<span class="y">صاروخ</span>'}</td></tr>`).join(''); }
+$('radar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { open_(b.dataset.s); $('focus').scrollIntoView({ behavior: 'smooth' }); } });
+$('symF').addEventListener('submit', e => { e.preventDefault(); let v = $('symI').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!v) return; if (!v.endsWith('USDT')) v += 'USDT'; if (syms && !syms.has(v)) { $('symI').value = ''; $('symI').placeholder = v + ' مش موجودة في الفيوتشر'; return; } open_(v); });
+
+/* ---------- focused coin ---------- */
+const F = { s: null, K: [], oi: [], slow: {}, dep: null, run: 0 };
+function open_(s) { Object.assign(F, { s, K: [], oi: [], slow: {}, dep: null, an: null, run: F.run + 1 }); S.set('tr_rk_sym', s); $('fSym').textContent = s; $('fPx').textContent = '…'; $('state').textContent = 'بيحمّل'; $('state').className = 'mu'; $('why').textContent = ''; $('alertBox').innerHTML = ''; $('aOut').innerHTML = ''; slow(F.run); fast(F.run, 0); }
+async function slow(id) { if (id !== F.run) return; const q = `symbol=${F.s}&period=5m&limit=`; const [g, t, h] = (await Promise.allSettled([J('/futures/data/globalLongShortAccountRatio?' + q + 1), J('/futures/data/topLongShortPositionRatio?' + q + 1), J('/futures/data/openInterestHist?' + q + 7)])).map(val); if (id !== F.run) return; F.slow = { ls: g && g[0] ? +g[0].longShortRatio : NaN, top: t && t[0] ? +t[0].longShortRatio : NaN, oiH: h ? h.map(x => [x.timestamp, +x.sumOpenInterest]) : [] }; setTimeout(() => slow(id), 60000); }
+async function fast(id, n) { if (id !== F.run) return; const [k, p, o, d] = (await Promise.allSettled([J(`/fapi/v1/klines?symbol=${F.s}&interval=1m&limit=240`), J('/fapi/v1/premiumIndex?symbol=' + F.s), J('/fapi/v1/openInterest?symbol=' + F.s), n % 3 ? Promise.resolve(F.dep) : J(`/fapi/v1/depth?symbol=${F.s}&limit=500`)])).map(val); if (id !== F.run) return;
+  if (k && k.length) { F.K = toK(k); F.fr = p ? +p.lastFundingRate : NaN; F.next = p ? p.nextFundingTime : 0; if (o) { F.oi.push([Date.now(), +o.openInterest]); while (F.oi[0][0] < Date.now() - 6e5) F.oi.shift(); } if (d) F.dep = d; F.an = analyze(F.K); drawFocus(); }
+  else if (!F.K.length) { $('state').textContent = 'مفيش بيانات'; $('why').textContent = 'هيحاول تاني لوحده'; } setTimeout(() => fast(id, n + 1), 3000); }
+
+/* rule engine: same "lower high" definition used in the 10-day test */
+function analyze(K) { const n = K.length, px = K[n - 1].c, from = Math.max(0, n - 60), W = K.slice(from); let pi = 0; W.forEach((x, i) => { if (x.h >= W[pi].h) pi = i; }); const pk = W[pi].h, gi = from + pi; let base = Infinity; for (let i = Math.max(0, gi - 15); i <= gi; i++) base = Math.min(base, K[i].l); const push = pk / base - 1, below = 1 - px / pk, since = n - 1 - gi, rk = rocketsIn(K);
+  const net3 = K.slice(-3).reduce((s, x) => s + x.net, 0), q3 = K.slice(-3).reduce((s, x) => s + x.q, 0), thrust = q3 ? net3 / q3 : 0; let lo = null, li = 0, rb = null, st = 'idle', why = 'مفيش صاروخ في آخر ساعة';
+  if (push >= .08) { st = 'wait'; why = since < 2 ? 'لسه بيعمل قمم، متبيعش في وشه' : 'لسه منزلش 5% من القمة';
+    for (let i = gi + 1; i < n; i++) if (lo === null || K[i].l < lo) { lo = K[i].l; li = i; }
+    if (lo !== null && 1 - lo / pk >= .05) { st = 'ready'; why = 'نزل من القمة، مستني ارتداد يفشل'; const aft = K.slice(li + 1); if (aft.length) { rb = Math.max(...aft.map(x => x.h)); const last = K[n - 2]; if (rb >= lo * 1.03 && rb < pk * .99 && last.c < last.o && n - 2 > li) { st = 'met'; why = 'ارتد وفشل تحت القمة. تدريب، مش إشارة مجربة'; } } }
+    if (since > 40) { st = 'idle'; why = 'الصاروخ عدى عليه وقت'; } }
+  return { px, pk, base, mid: (pk + base) / 2, push, below, since, rk, thrust, net3, lo, rb, st, why }; }
+const STN = { idle: ['هادي', 'mu'], wait: ['استنى', 'r'], ready: ['جهز', 'y'], met: ['الشروط اكتملت', 'a'] };
+const oiCh = () => { const h = F.slow.oiH || [], cur = F.oi.length ? F.oi[F.oi.length - 1][1] : NaN; const old = h.filter(x => x[0] <= Date.now() - 9e5).pop(); return old && cur ? cur / old[1] - 1 : NaN; };
+const G = (n, v, w, col, t) => `<div class="gauge"><div class="row sp"><b>${n}</b><span class="num ${col}">${v}</span></div><div class="bar"><i style="width:${Math.max(3, Math.min(100, w))}%;background:var(--${col === 'mu' ? 'a' : col})"></i></div><div class="sm mu" style="margin-top:4px">${t}</div></div>`;
+let lastSt = '';
+function drawFocus() { const A = F.an, [t, c] = STN[A.st]; $('fPx').textContent = fp(A.px); $('state').textContent = t; $('state').className = c; $('why').textContent = A.why; if (A.st === 'met' && lastSt !== F.s + 'met') beep(); lastSt = F.s + A.st; document.title = fp(A.px) + ' ' + F.s.replace('USDT', '') + ' · ' + t;
+  const sh = Number.isFinite(F.slow.ls) ? 1 / (1 + F.slow.ls) : NaN, oc = oiCh(), mins = F.next ? Math.max(0, Math.round((F.next - Date.now()) / 60000)) : 0;
+  $('gauges').className = ''; $('gauges').innerHTML = G('الوقود', Number.isFinite(sh) ? (sh * 100).toFixed(0) + '% sell' : '—', sh * 100, sh > .62 ? 'r' : sh > .5 ? 'y' : 'g', `نسبة الحسابات البايعة. كتير يعني وقود لكنسة لفوق. كبار المتداولين شراء/بيع: ${Number.isFinite(F.slow.top) ? F.slow.top.toFixed(2) : '—'}`)
+    + G('الزقة', pc(A.thrust, 0), 50 + A.thrust * 150, A.thrust > .06 ? 'r' : A.thrust < -.06 ? 'g' : 'y', `صافي الماركت في 3 دقايق: ${usd(A.net3 / 1000)}K. ${A.thrust > .06 ? 'الشراء لسه بيزق' : A.thrust < -.06 ? 'البيع مسك' : 'متعادل'}`)
+    + G('العقود (ربع ساعة)', pc(oc), 50 + oc * 500, oc < -.02 ? 'r' : 'mu', oc < -.02 ? 'بياعين بيتقفلوا. في الاختبار الحالة دي كملت 9.5% أكتر: 32% مقابل 21%' : 'مفيش كنسة كبيرة')
+    + G('الخطر', A.rk > 1 ? 'متكرر ' + A.rk : A.rk ? 'أول صاروخ' : 'مفيش', A.rk > 1 ? 90 : A.rk ? 50 : 10, A.rk > 1 ? 'r' : A.rk ? 'y' : 'g', 'في الاختبار، المتكرر كمل 9.5% كمان في 40% من المرات، والأول 21%')
+    + G('التمويل', Number.isFinite(F.fr) ? (F.fr * 100).toFixed(4) + '%' : '—', Math.abs(F.fr) * 50000, 'mu', `${F.fr > 0 ? 'المشتري بيدفع للبياع' : 'البياع بيدفع للمشتري'}، بعد ${Math.floor(mins / 60)}س ${mins % 60}د`);
+  drawMap(A); chart(A); calc();
+  $('alertBox').innerHTML = A.st === 'idle' ? '' : `<div class="kv sm" style="margin-top:10px"><span class="mu">القمة</span><b class="num">${fp(A.pk)}</b><span class="mu">تحت القمة بـ</span><b class="num">${(A.below * 100).toFixed(1)}%</b><span class="mu">نص الصاروخ (خروجك المعتاد)</span><b class="num">${fp(A.mid)}</b><span class="mu">حجم الزقة</span><b class="num">${pc(A.push, 0)}</b></div>`; }
+const nice = p => { const e = Math.pow(10, Math.floor(Math.log10(p))); return p / e < 2 ? e * .1 : p / e < 5 ? e * .25 : e * .5; };
+function drawMap(A) { const L = [], K = F.K, px = A.px, st = nice(px); L.push([Math.ceil(px / st + 1e-9) * st, 'رقم مدور']); L.push([(Math.ceil(px / st + 1e-9) + 1) * st, 'رقم مدور']); L.push([(Math.ceil(px / st - 1e-9) - 1) * st, 'رقم مدور']);
+  for (let i = 5; i < K.length - 5; i++) { const w = K.slice(i - 5, i + 6); if (K[i].h === Math.max(...w.map(x => x.h))) L.push([K[i].h, 'قمة قديمة']); if (K[i].l === Math.min(...w.map(x => x.l))) L.push([K[i].l, 'قاع قديم']); }
+  if (A.push >= .08) { const e = A.lo && A.lo < px ? (A.lo + A.pk) / 2 : A.mid; [[50, 1.5], [20, 4.5], [10, 9.5]].forEach(([x, d]) => L.push([e * (1 + d / 100), `تصفية ${x}x تقديرًا`])); }
+  if (F.dep) [['asks', 'حيطة بيع'], ['bids', 'حيطة شراء']].forEach(([k, n]) => { const w = F.dep[k].map(x => [+x[0], x[0] * x[1]]).sort((a, b) => b[1] - a[1])[0]; if (w) L.push([w[0], `${n} $${fk(w[1])}`]); });
+  const uniq = a => a.filter((x, i) => !i || Math.abs(x[0] / a[i - 1][0] - 1) > .004); const up = uniq(L.filter(x => x[0] > px * 1.002).sort((a, b) => a[0] - b[0])).slice(0, 5).reverse(), dn = uniq(L.filter(x => x[0] < px * .998 && x[0] > 0).sort((a, b) => b[0] - a[0])).slice(0, 5); const r = c => x => `<tr><td class="num ${c}">${fp(x[0])}</td><td class="num">${pc(x[0] / px - 1)}</td><td>${esc(x[1])}</td></tr>`;
+  $('map').innerHTML = '<tr><th>السعر</th><th>البعد</th><th>إيه اللي هناك</th></tr>' + up.map(r('g')).join('') + `<tr><td class="num"><b>${fp(px)}</b></td><td></td><td><b>السعر دلوقتي</b></td></tr>` + dn.map(r('r')).join(''); }
+function chart(A) { const c = $('ch'), D = devicePixelRatio || 1, w = c.clientWidth, h = 230; if (!w) return; c.width = w * D; c.height = h * D; const x = c.getContext('2d'); x.scale(D, D); const K = F.K.slice(-60), hi = Math.max(...K.map(k => k.h)), lo = Math.min(...K.map(k => k.l)), y = p => 10 + (hi - p) / (hi - lo || 1) * (h - 20), bw = (w - 62) / K.length;
+  K.forEach((k, i) => { x.fillStyle = x.strokeStyle = k.c >= k.o ? '#18c486' : '#ff6072'; const X = i * bw + bw / 2; x.beginPath(); x.moveTo(X, y(k.h)); x.lineTo(X, y(k.l)); x.stroke(); x.fillRect(X - bw * .35, Math.min(y(k.o), y(k.c)), bw * .7, Math.max(1, Math.abs(y(k.o) - y(k.c)))); });
+  x.font = '11px monospace'; x.direction = 'ltr'; x.textAlign = 'left'; const marks = [[A.px, '#e8eef8']]; if (A.st !== 'idle') marks.push([A.pk, '#ffc94d'], [A.mid, '#35c2ff']); marks.forEach(([p, col]) => { x.strokeStyle = x.fillStyle = col; x.setLineDash([4, 4]); x.beginPath(); x.moveTo(0, y(p)); x.lineTo(w - 60, y(p)); x.stroke(); x.setLineDash([]); x.fillText(fp(p), w - 57, Math.max(10, Math.min(h - 3, y(p) + 4))); }); }
+
+/* ---------- daily brakes ---------- */
+const dayK = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+const B = S.get('tr_rk_days', {}); const today = () => B[dayK()] || [];
+const brake = () => { const t = today(), s = t.reduce((a, x) => a + x.v, 0); return { t, s, stop: t.some(x => x.v <= -1) ? 'خسرت صفقة، اليوم خلص' : s >= 60 ? 'وصلت هدف اليوم، مبروك' : t.length >= 3 ? 'خلصت الـ 3 صفقات' : '' }; };
+function drawB() { const b = brake(), all = Object.values(B).flat(), tot = all.reduce((a, x) => a + x.v, 0), w = all.filter(x => x.v >= 1).length, l = all.filter(x => x.v <= -1).length;
+  $('bOut').innerHTML = `<div class="kv"><span class="mu">النهارده</span><b class="num ${b.s >= 0 ? 'g' : 'r'}">${usd(b.s)}</b><span class="mu">الصفقات</span><b class="num">${b.t.length} / 3</b><span class="mu">كل السجل</span><b class="num">${all.length} · ${usd(tot)}</b><span class="mu">كسبان / خسران</span><b class="num">${w} / ${l}</b></div>${b.stop ? `<p class="r" style="font-size:18px;margin:10px 0 0"><b>${b.stop}. اقفل بينانس.</b></p>` : ''}${335 + tot <= 200 ? '<p class="r"><b>الفيوتشر وصل لخط الـ 200$. نقف ونراجع، ومتحولش من برا.</b></p>' : ''}`;
+  $('brk').classList.toggle('stop', !!b.stop); $('bAdd').disabled = !!b.stop; const la = b.t[b.t.length - 1]; $('bUndo').hidden = !(la && Date.now() - la.at < 120000); calc(); }
+$('bAdd').onclick = () => { const v = parseFloat($('bV').value); if (!Number.isFinite(v) || brake().stop) return; (B[dayK()] = today()).push({ v, at: Date.now(), s: F.s }); S.set('tr_rk_days', B); $('bV').value = ''; drawB(); };
+$('bUndo').onclick = () => { today().pop(); S.set('tr_rk_days', B); drawB(); };
+
+/* ---------- calculator: $30 risk, $5 of it kept for slippage; $60 net target ---------- */
+const FEE = .0005, MK = .0002;
+function size(d, e, s, lev) { const dist = d * (e - s); if (!(e > 0 && s > 0 && dist > 0)) return null; const qty = 25 / (dist + (e + s) * FEE); const tp = d > 0 ? (60 / qty + e * (1 + FEE)) / (1 - MK) : (e * (1 - FEE) - 60 / qty) / (1 + MK); return { qty, not: qty * e, mar: qty * e / lev, tp, be: e * (1 + d * .003), half: d > 0 ? (30 / qty + e * (1 + FEE)) / (1 - MK) : (e * (1 - FEE) - 30 / qty) / (1 + MK), liq: e * (1 - d * (1 / lev - .015)), pct: dist / e }; }
+function calc() { const d = +$('cD').value, e = +$('cE').value, s = +$('cS').value, lev = Math.max(1, Math.min(20, +$('cL').value || 10)), b = brake(); $('calcC').classList.toggle('stop', !!b.stop); if (b.stop) { $('cOut').innerHTML = `<b class="r">${b.stop}. الحاسبة مقفولة لبكرة.</b>`; return; } if (!e || !s) { $('cOut').innerHTML = '<span class="mu">اكتب الدخول والستوب.</span>'; return; }
+  const r = size(d, e, s, lev); if (!r) { $('cOut').innerHTML = `<span class="r">الستوب لازم يبقى ${d < 0 ? 'فوق' : 'تحت'} سعر الدخول.</span>`; return; } const bad = d < 0 ? r.liq <= s : r.liq >= s, R = (k, v, c = '') => `<span class="mu">${k}</span><b class="num ${c}">${v}</b>`;
+  $('cOut').innerHTML = `<div class="kv">${R('حجم الصفقة كلها', '$' + r.not.toFixed(0), 'a')}${R('الهامش معزول', '$' + r.mar.toFixed(1))}${R('الكمية', r.qty >= 100 ? r.qty.toFixed(0) : r.qty.toPrecision(4))}${R('الستوب بعيد', (r.pct * 100).toFixed(1) + '%')}${R('هدف 60$ (Limit)', r.tp > 0 ? fp(r.tp) : 'مستحيل', 'g')}${R('عند +30$', fp(r.half))}${R('انقل الستوب وقتها لـ', fp(r.be))}${R('التصفية تقريبًا', fp(r.liq), bad ? 'r' : '')}</div>${bad ? '<p class="r"><b>التصفية هتيجي قبل الستوب. قلل الرافعة.</b></p>' : ''}${r.pct < .03 ? '<p class="y">الستوب قريب جدًا. الصواريخ بترعش أكتر من كده في ثواني.</p>' : ''}<p class="mu sm">محسوبة على خسارة 25$ وسايبة 5$ للانزلاق. في دقيقة عنيفة الخسارة ممكن تعدي 30$.</p>`; }
+['cD', 'cE', 'cS', 'cL'].forEach(k => $(k).addEventListener('input', calc));
+$('cFill').onclick = () => { const A = F.an; if (!A) return; const d = +$('cD').value; $('cE').value = fp(A.px); $('cS').value = fp(d < 0 ? (A.st === 'idle' ? A.px * 1.05 : Math.max(A.px * 1.03, (A.rb && A.st === 'met' ? A.rb : A.pk) * 1.015)) : (A.lo && A.lo < A.px * .99 ? A.lo * .985 : A.px * .95)); calc(); };
+
+/* ---------- guesses ---------- */
+const GUESS = { L: S.get('tr_rk_guess', []), add(d) { if (!F.an || this.L.some(x => x.s === F.s && x.ok === null)) return; this.L.push({ s: F.s, p: F.an.px, d, at: Date.now(), ok: null }); this.save(); }, tick(s, p) { let ch = 0; for (const x of this.L) if (x.ok === null && x.s === s) { const m = p / x.p - 1; if (Math.abs(m) >= .03) { x.ok = Math.sign(m) === x.d; ch = 1; } else if (Date.now() - x.at > 6 * 36e5) { x.ok = 'exp'; ch = 1; } } if (ch) this.save(); },
+  save() { this.L = this.L.slice(-300); S.set('tr_rk_guess', this.L); this.draw(); }, draw() { const D = this.L.filter(x => x.ok === true || x.ok === false), w = D.filter(x => x.ok).length; $('gOut').innerHTML = `<div class="kv"><span class="mu">اتحسبوا</span><b class="num">${D.length} / 30</b><span class="mu">نسبتك</span><b class="num ${D.length && w / D.length > .5 ? 'g' : ''}">${D.length ? (w / D.length * 100).toFixed(0) + '%' : '—'}</b></div>` + this.L.slice(-4).reverse().map(x => `<div class="row sp sm" style="margin-top:6px"><span>${esc(x.s.replace('USDT', ''))} ${x.d > 0 ? 'هيطلع' : 'هينزل'} من <span class="num">${fp(x.p)}</span></span><span class="${x.ok === true ? 'g' : x.ok === false ? 'r' : 'mu'}">${x.ok === null ? 'مستني' : x.ok === true ? 'صح' : x.ok === false ? 'غلط' : 'انتهى وقته'}</span></div>`).join(''); } };
+$('gU').onclick = () => GUESS.add(1); $('gD').onclick = () => GUESS.add(-1);
+
+/* ---------- paper trades: lower-high rule on live ticks ---------- */
+const PAPER = { L: S.get('tr_rk_paper', []), W: {}, arm(s, p) { this.W[s] = { at: Date.now(), pk: p, lo: null, rb: null }; },
+  tick(s, p) { const w = this.W[s]; if (w) { if (Date.now() - w.at > 24e5) delete this.W[s]; else if (p > w.pk) Object.assign(w, { pk: p, lo: null, rb: null }); else if (w.lo === null) { if (p <= w.pk * .95) w.lo = p; } else if (p < w.lo) { w.lo = p; w.rb = null; } else { if (p >= w.lo * 1.03) w.rb = Math.max(w.rb || 0, p); if (w.rb && w.rb < w.pk * .99 && p <= w.rb * .99) { const sl = Math.min(w.pk * 1.01, p * 1.08); this.L.push({ s, e: p, sl, tp: p - 2 * (sl - p), at: Date.now(), r: null }); this.save(); delete this.W[s]; } } }
+    for (const t of this.L) if (t.r === null && t.s === s) { const one = t.sl0 ? t.sl0 - t.e : t.sl - t.e, cost = t.e * .002 / one; t.last = p; if (p >= t.sl) t.r = (t.e - p) / one - cost; else if (p <= t.tp) t.r = (t.e - t.tp) / one - cost; else if (Date.now() - t.at > 18e5) t.r = (t.e - p) / one - cost; else if (!t.sl0 && p <= t.e - one) { t.sl0 = t.sl; t.sl = t.e * .997; } if (t.r !== null) this.save(); } },
+  save() { this.L = this.L.slice(-300); S.set('tr_rk_paper', this.L); }, draw() { const D = this.L.filter(x => x.r !== null), w = D.filter(x => x.r > .05).length, sum = D.reduce((a, x) => a + x.r, 0) * 25; $('pOut').innerHTML = `<div class="kv"><span class="mu">خلصت</span><b class="num">${D.length}</b><span class="mu">كسبت</span><b class="num">${D.length ? (w / D.length * 100).toFixed(0) + '%' : '—'}</b><span class="mu">الصافي الورقي</span><b class="num ${sum >= 0 ? 'g' : 'r'}">${usd(sum)}</b><span class="mu">بيراقب صواريخ</span><b class="num">${Object.keys(this.W).length}</b></div>` + this.L.slice(-5).reverse().map(x => `<div class="row sp sm" style="margin-top:6px"><span>${esc(x.s.replace('USDT', ''))} sell <span class="num">${fp(x.e)}</span></span><span class="num ${x.r === null ? 'a' : x.r > 0 ? 'g' : 'r'}">${x.r === null ? 'مفتوحة' : usd(x.r * 25)}</span></div>`).join(''); } };
+/* trades left open when the page was closed cannot be scored honestly */
+PAPER.L = PAPER.L.filter(x => x.r !== null);
+
+/* ---------- Claude ---------- */
+const KEY = 'rk_claude_key', gk = () => { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } };
+const SYS = 'أنت محلل فيوتشر كريبتو بتكلم متداول سكالب مصري بالعامية المصرية. حلل البيانات المرفقة بس، ومتخترعش أرقام. ابدأ بالخلاصة في سطر، وبعدها 3 إلى 5 نقاط قصيرة: مين بيزق، والخطر على البيع والشراء، والمستويات المهمة، وإيه اللي يغير الرأي. لو البيانات مش كفاية قول كده. قواعد المتداول: مخاطرة 30$ للصفقة، أول خسارة تقفل اليوم، 3 صفقات بالكتير، معزول بس. لو اليوم مقفول قوله ميدخلش. قواعد الدخول اتجربت على 10 أيام وخسرت بعد الرسوم، فمتقدمش أي دخول على إنه مضمون، ومتقترحش حجم أكبر أو تعويض خسارة.';
+function snap() { const A = F.an; if (!A) return null; const b = brake(); return JSON.stringify({ time: new Date().toISOString(), symbol: F.s, price: A.px, state: STN[A.st][0], reason: A.why, peak60m: A.pk, base: A.base, midRocket: A.mid, pushPct: +(A.push * 100).toFixed(1), belowPeakPct: +(A.below * 100).toFixed(1), minutesSincePeak: A.since, rocketsLast4h: A.rk, netTakerShare3m: +A.thrust.toFixed(3), netTakerUsd3m: Math.round(A.net3), oiChange15mPct: +(oiCh() * 100).toFixed(2), accountsLongShort: F.slow.ls, topTradersPositionLongShort: F.slow.top, fundingPct: +(F.fr * 100).toFixed(4), today: { pnl: b.s, trades: b.t.length, closed: b.stop || false }, last30m_OHLC_netTakerUsd: F.K.slice(-30).map(k => [new Date(k.t).toISOString().slice(11, 16), k.o, k.h, k.l, k.c, Math.round(k.net)]) }); }
+const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^#{1,4}\s*(.+)$/gm, '<b class="a">$1</b>').replace(/^\s*[-*•]\s+(.+)$/gm, '• $1').replace(/\n/g, '<br>');
+$('aK').value = gk(); $('aKs').onclick = () => { try { localStorage.setItem(KEY, $('aK').value.trim()); } catch (e) { } $('aOut').innerHTML = '<span class="g">المفتاح اتحفظ على الجهاز ده.</span>'; }; $('aKd').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) { } $('aK').value = ''; $('aOut').innerHTML = '<span class="mu">المفتاح اتمسح.</span>'; };
+async function claude(q, extra) { const m = $('aM').value, body = { model: m, max_tokens: 6000, system: SYS, messages: [{ role: 'user', content: q }], output_config: { effort: m.includes('haiku') ? 'low' : 'medium' }, ...extra }; const go = async b => { const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': gk(), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify(b) }), j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(r.status === 401 ? 'المفتاح غلط أو ملغي' : (j.error && j.error.message) || 'HTTP ' + r.status); e.s = r.status; throw e; } return j; }; let j; try { j = await go(body); } catch (e) { if (e.s !== 400) throw e; delete body.output_config; j = await go(body); } return (j.content || []).filter(x => x.type === 'text').map(x => x.text).join('\n').trim(); }
+$('aGo').onclick = async () => { const s = snap(); if (!s) { $('aOut').textContent = 'افتح عملة الأول.'; return; } if (!gk()) { $('keyD').open = true; $('aOut').innerHTML = '<span class="y">محتاج مفتاح Claude. أو استخدم "افتحها في تطبيق Claude" من غير مفتاح.</span>'; return; } $('aGo').disabled = true; $('aOut').innerHTML = '<span class="mu">Claude بيحلل…</span>'; const sy = F.s, px = F.an.px; try { const t = await claude($('aQ').value.trim() + '\n\nبيانات لحظية:\n' + s); $('aOut').innerHTML = `<div class="mu sm">${esc(sy)} عند <span class="num">${fp(px)}</span> · ${new Date().toLocaleTimeString('en-GB')}</div>` + md(t || 'الرد فاضي، جرب تاني.'); } catch (e) { $('aOut').innerHTML = `<span class="r">${esc(e.message)}</span>`; } $('aGo').disabled = false; };
+$('aFree').onclick = () => { const s = snap(); if (!s) { $('aOut').textContent = 'افتح عملة الأول.'; return; } const t = SYS + '\n\n' + $('aQ').value.trim() + '\n\nبيانات لحظية:\n' + s; const w = window.open('https://claude.ai/new?q=' + encodeURIComponent(t.slice(0, 5500)), '_blank'); if (w) w.opener = null; navigator.clipboard && navigator.clipboard.writeText(t).then(() => { $('aOut').innerHTML = '<span class="mu">البيانات اتنسخت كمان. لو مظهرتش في Claude، الزقها.</span>'; }).catch(() => { }); };
+
+/* ---------- boot ---------- */
+if (unlocked) { drawB(); GUESS.draw(); PAPER.draw(); Promise.all([loadSyms(), vols()]).then(radar); setInterval(vols, 60000); setInterval(drawB, 20000); open_(S.get('tr_rk_sym', 'BTCUSDT')); addEventListener('resize', () => F.an && chart(F.an)); }
+</script>
+</body>
+</html>
