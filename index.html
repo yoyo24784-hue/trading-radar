@@ -117,6 +117,36 @@ header .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-blo
 </div>
 </div>
 
+<!-- المذيع: تقرير كل دقيقة لأي عملة -->
+<style>
+#rd{margin:0 0 12px;border-color:var(--a)}
+#rd .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}#rd .top h2{margin:0;margin-inline-end:auto}
+#rd .top button,#rd .top select{padding:4px 10px;min-height:36px;font-size:14px}
+#rdG{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:10px}
+#rdG>div{background:var(--p2);border-radius:10px;padding:10px 14px}#rdG small{display:block;color:var(--mu);font-size:13px}
+#rdG .big{font-size:26px;font-weight:700;line-height:1.35}#rdG .mid{font-size:17px}
+#rdBar{height:12px;border-radius:9px;overflow:hidden;background:var(--r);margin:8px 0 4px;direction:ltr}#rdBar i{display:block;height:100%;background:var(--g);width:50%}
+#rdLog{max-height:190px;overflow:auto;margin-top:10px;font-size:14.5px}#rdLog div{padding:5px 2px;border-bottom:1px solid var(--ln)}
+#rdLv{flex:1;min-width:180px}#rdNote:empty{display:none}#rdNote{color:var(--y);font-size:14px;margin:8px 0 0}
+#rdAl{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:90;width:min(92vw,760px);min-height:0;padding:20px 24px;border:0;border-radius:12px;font-size:clamp(20px,3vw,32px);font-weight:700;color:#fff}
+#rdFl{position:fixed;inset:0;z-index:89;pointer-events:none;opacity:.25;animation:rdf .8s ease-in-out infinite}@keyframes rdf{50%{opacity:.7}}
+@media(max-width:800px){#rdG{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap"><section id="rd" class="card" aria-label="المذيع">
+  <div class="top"><h2>المذيع <span id="rdSym" class="mu" style="font-size:15px"></span></h2>
+    <button id="rdOn" type="button"></button><button id="rdVo" type="button"></button><button id="rdSi" type="button"></button>
+    <select id="rdEv" aria-label="يقرا كل"><option value="1">يقرا كل دقيقة</option><option value="5">يقرا كل 5 دقايق</option><option value="15">يقرا كل ربع ساعة</option></select>
+    <button id="rdTest" type="button">جرّب الصوت</button></div>
+  <div id="rdBody"><div id="rdG">
+    <div><small>آخر دقيقة</small><div id="rdNow" class="big">بيجهز…</div><div id="rdFrom" class="mid"></div></div>
+    <div><small>مين أقوى في آخر 5 دقايق</small><div id="rdWho" class="big">—</div><div id="rdBar"><i></i></div><div id="rdFlow" class="mid"></div></div>
+    <div><small>نعمل إيه</small><div id="rdDo" class="big">—</div><div id="rdMap" class="mid"></div></div>
+  </div>
+  <div class="row" style="margin-top:10px"><label for="rdLv" class="mu">زن لما يوصل</label><input id="rdLv" dir="ltr" inputmode="text" placeholder="4.87, 4.23" autocomplete="off"><button id="rdLvS" type="button">احفظ</button></div>
+  <p id="rdNote"></p><div id="rdLog" aria-label="التقارير اللي فاتت"></div>
+  <p class="mu" style="font-size:13px;margin:8px 0 0">دي قراية للسوق مش توصية. إشارات اللونج والشورت تجريبية، جربها على الورق الأول.</p></div>
+</section></div>
+
 <style>
 #main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px}
 @media(max-width:1000px){#main{grid-template-columns:minmax(0,1fr)}}
@@ -815,7 +845,7 @@ function onKline(k) { const b = { t: k.t / 1000, o: +k.o, h: +k.h, l: +k.l, c: +
   let newBar = false; if (b.t === last.t) Object.assign(last, b); else if (b.t > last.t) { B.push(b); newBar = true; if (B.length > 1600) B.shift(); } else return;
   candle.update({ time: dT(b.t), open: b.o, high: b.h, low: b.l, close: b.c }); volS.update({ time: dT(b.t), value: b.v, color: b.c >= b.o ? 'rgba(24,196,134,.35)' : 'rgba(240,71,90,.35)' });
   onPrice(b.c); if (k.x || (k._poll && newBar)) { analyze(false); lastAn = Date.now(); } }
-function onPrice(p) { st.price = p; checkOT(st.sym, p); $('price').textContent = fp(p); document.title = fp(p) + ' ' + st.sym + ' — رادار التداول'; checkAlerts(p); updateLive(p); }
+function onPrice(p) { st.price = p; window.RD?.see?.(p); checkOT(st.sym, p); $('price').textContent = fp(p); document.title = fp(p) + ' ' + st.sym + ' — رادار التداول'; checkAlerts(p); updateLive(p); }
 function onTicker(d) { if (!d) return; if (d.priceChangePercent !== undefined) d = { P: d.priceChangePercent, h: d.highPrice, l: d.lowPrice, q: d.quoteVolume }; if (!NF(+d.P)) return; const ch = +d.P; $('chg').textContent = (ch > 0 ? '+' : '') + ch.toFixed(2) + '%'; $('chg').className = 'num ' + (ch >= 0 ? 'g' : 'r'); $('hl').textContent = fp(+d.h) + ' / ' + fp(+d.l); $('qv').textContent = '$' + fk(+d.q); }
 /* REST fallback: if the live stream sends nothing for 12s, poll prices every 3s */
 let lastWs = 0, pollOn = false, pollT = null, tickN = 0;
@@ -1350,9 +1380,52 @@ tcSync(); renderOT(); renderSL(); drawTfs(); drawCmix(); drawStratSel(); drawSca
 { const L0 = store.get('tr_lab', null); if (L0 && L0.agg) { LAB = L0; renderLab('futures'); $('lSt').textContent = `آخر تجربة محفوظة: ${new Date(L0.at).toLocaleString('ar-EG')} · ${L0.coins.join('، ')} · ${L0.tf}`; } }
 if (SCAN && SCAN.rows) { drawScan(SCAN.rows); $('scanSt').textContent = `آخر مسح محفوظ: ${new Date(SCAN.at).toLocaleString('ar-EG')} · ${SCAN.rows.filter(r => r.sig).length} صفقة · ${SCAN.label} · ${SCAN.tf} (الأسعار ممكن تكون اتغيرت — اعمل مسح جديد)`; }
 if (st.tab) { const tb = document.querySelector(`#tabs [data-t="${st.tab}"]`); if (tb) tb.click(); } renderJ(); renderA(); renderSess(); setInterval(renderSess, 30000); setInterval(() => $('nowClock').textContent = new Date().toLocaleTimeString('en-GB'), 1000);
+/* ---------- المذيع: تقرير صوتي كل دقيقة لأي عملة ---------- */
+const RD = window.RD = { cfg: Object.assign({ on: 1, vo: 1, si: 1, ev: 1 }, store.get('tr_rd', {})), reps: [], log: [], key: '', last: 0, busy: 0, cool: {}, side: {}, px: null, hold: 0 };
+{ const C = RD.cfg, lvAll = () => store.get('tr_rdlv', {}), lvs = () => (lvAll()[RD.sym] || []);
+  const pf = p => p >= 1000 ? p.toFixed(1) : p >= 10 ? p.toFixed(2) : p >= 1 ? p.toFixed(3) : p >= 0.01 ? p.toFixed(4) : p.toFixed(7);
+  const sp = p => String(+(+p).toPrecision(p >= 1000 ? 6 : 3)), usd = v => { v = Math.abs(v); return v >= 1e6 ? (v / 1e6).toFixed(1) + ' مليون$' : v >= 1e3 ? Math.round(v / 1e3) + ' ألف$' : Math.round(v) + '$'; };
+  let ac = null; RD.siren = async (sec = 5) => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') await Promise.race([ac.resume(), new Promise(r => setTimeout(r, 500))]); if (ac.state !== 'running') return false;
+    const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime; o.type = 'square'; g.gain.value = .5; for (let t = 0; t < sec; t += .5) { o.frequency.setValueAtTime(700, t0 + t); o.frequency.linearRampToValueAtTime(1500, t0 + t + .45); } o.connect(g).connect(ac.destination); o.start(); o.stop(t0 + sec); return true; } catch (e) { return false; } };
+  const voice = () => { try { const v = speechSynthesis.getVoices(); return v.find(x => /^ar[-_]EG/i.test(x.lang)) || v.find(x => /^ar/i.test(x.lang)) || null; } catch (e) { return null; } };
+  RD.say = (ar, en) => { if (!window.speechSynthesis) return; const v = voice(), u = new SpeechSynthesisUtterance(v ? ar : en); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US'; u.rate = 1; u.volume = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); };
+  const note = () => { const act = !navigator.userActivation || navigator.userActivation.hasBeenActive; $('rdNote').textContent = !C.vo && !C.si ? '' : !act ? 'دوس في أي حتة في الصفحة عشان الصوت يشتغل.' : C.vo && !voice() ? 'المتصفح ده مفيهوش صوت عربي، فهيقرا بالإنجليزي. افتح الموقع من Microsoft Edge عشان يقرا بالمصري.' : ''; };
+  const btns = () => { const b = (id, t, v) => { $(id).textContent = t + (v ? ': شغال' : ': مقفول'); $(id).classList.toggle('on', !!v); $(id).setAttribute('aria-pressed', !!v); }; b('rdOn', 'التقرير', C.on); b('rdVo', 'القراية', C.vo); b('rdSi', 'الزنة', C.si); $('rdEv').value = C.ev; $('rdBody').style.display = C.on ? '' : 'none'; note(); };
+  const tog = k => () => { C[k] = C[k] ? 0 : 1; store.set('tr_rd', C); if (!C[k] && k !== 'si') try { speechSynthesis.cancel(); } catch (e) { } if (k === 'on') RD.key = ''; btns(); };
+  const clearAl = () => { $('rdAl')?.remove(); $('rdFl')?.remove(); };
+  RD.fire = (k, m, en, col, cd = 9e5) => { if (Date.now() - (RD.cool[k] || 0) < cd) return; RD.cool[k] = Date.now(); RD.log.push(new Date().toTimeString().slice(0, 8) + ' ' + RD.sym + ' ' + m + ' @' + RD.px); if (!C.si) return; clearAl();
+    const f = document.createElement('div'); f.id = 'rdFl'; f.style.background = col; const b = document.createElement('button'); b.id = 'rdAl'; b.type = 'button'; b.style.background = col; b.textContent = RD.sym.replace('USDT', '') + ' ' + pf(RD.px) + ' | ' + m; b.onclick = clearAl; document.body.append(f, b); setTimeout(() => f.remove(), 10000); setTimeout(() => b.remove(), 60000);
+    RD.hold = Date.now() + 9000; RD.siren(4); if (C.vo) setTimeout(() => RD.say(m, en), 4200); };
+  const swings = (b, k = 3) => { const H = [], L = []; for (let i = k; i < b.length - k; i++) { let h = 1, l = 1; for (let q = i - k; q <= i + k; q++) if (q !== i) { if (+b[q][2] >= +b[i][2]) h = 0; if (+b[q][3] <= +b[i][3]) l = 0; } if (h && !b.slice(i + 1).some(x => +x[2] > +b[i][2])) H.push(+b[i][2]); if (l && !b.slice(i + 1).some(x => +x[3] < +b[i][3])) L.push(+b[i][3]); } return { H, L }; };
+  const net = a => a.reduce((s, x) => s + 2 * x[10] - x[7], 0), vol = a => a.reduce((s, x) => s + +x[7], 0);
+  /* read(m1, m5): pure, closed candles only */
+  RD.read = (m1, m5) => { const n = m1.length, L = m1[n - 1], o = +L[1], c = +L[4], mv = (c / o - 1) * 100, l5 = m1.slice(-5), l15 = m1.slice(-15), p5 = m1.slice(-6, -1), n5 = net(l5), v5 = vol(l5), buy = v5 ? (n5 / v5 + 1) / 2 : .5;
+    const w = m5.slice(-48), hi = Math.max(...w.map(x => +x[2])), lo = Math.min(...w.map(x => +x[3])), iH = w.findIndex(x => +x[2] === hi), iL = w.findIndex(x => +x[3] === lo), R = hi - lo, up = iL < iH; const sw = swings(m5), res = sw.H.filter(x => x > c * 1.002).sort((a, b) => a - b)[0] || (hi > c ? hi : null), sup = sw.L.filter(x => x < c * .998).sort((a, b) => b - a)[0] || (lo < c ? lo : null);
+    const z = up ? [hi - .618 * R, hi - .382 * R] : [lo + .382 * R, lo + .618 * R], big = R / c > .03, mxH = Math.max(...p5.map(x => +x[2])), mnL = Math.min(...p5.map(x => +x[3])), lo15 = Math.min(...l15.map(x => +x[3])), hi15 = Math.max(...l15.map(x => +x[2]));
+    let sig = 0; if (big && up && lo15 <= z[1] && lo15 >= z[0] * .995 && c > mxH && c < hi) sig = 1; if (big && !up && hi15 >= z[0] && hi15 <= z[1] * 1.005 && c < mnL && c > lo) sig = -1;
+    const inZ = big && c >= z[0] && c <= z[1]; let act, en, tip; if (sig === 1) { act = 'إشارة لونج'; en = 'Long signal'; tip = `الستوب تحت ${pf(Math.min(lo15, z[0]) * .997)}، الهدف ${pf(hi)}`; } else if (sig === -1) { act = 'إشارة شورت'; en = 'Short signal'; tip = `الستوب فوق ${pf(Math.max(hi15, z[1]) * 1.003)}، الهدف ${pf(lo)}`; }
+    else if (inZ && up) { act = 'جهّز لونج'; en = 'Long zone, wait for the turn'; tip = `مستنيين دقيقة تقفل فوق ${pf(mxH)}`; } else if (inZ) { act = 'جهّز شورت'; en = 'Short zone, wait for the turn'; tip = `مستنيين دقيقة تقفل تحت ${pf(mnL)}`; }
+    else { act = 'استنى'; en = 'Wait'; tip = big ? `منطقة ${up ? 'اللونج' : 'الشورت'}: ${pf(z[0])} لـ ${pf(z[1])}` : 'الحركة ضيقة، مفيش منطقة واضحة'; }
+    const av = m1.slice(0, -1).reduce((s, x) => s + Math.abs(2 * x[10] - x[7]), 0) / (n - 1), n1 = net([L]), spike = Math.abs(n1) > 5 * av && Math.abs(mv) > .5;
+    return { t: L[0], o, c, mv, n1, n5, buy, m15: (c / +m1[n - 16][4] - 1) * 100, res, sup, z, up, sig, act, en, tip, spike }; };
+  const draw = r => { const tm = new Date(r.t).toTimeString().slice(0, 5), flat = Math.abs(r.mv) < .05, dir = flat ? 'ثابتة' : r.mv > 0 ? 'طلعت' : 'نزلت', cl = flat ? '' : r.mv > 0 ? 'g' : 'r', who = r.buy > .53 ? 'المشترين' : r.buy < .47 ? 'البياعين' : 'متعادلين';
+    $('rdNow').className = 'big ' + cl; $('rdNow').textContent = flat ? 'ثابتة' : `${dir} ${Math.abs(r.mv).toFixed(1)}%`; $('rdFrom').textContent = `من ${pf(r.o)} لـ ${pf(r.c)} · في ربع ساعة ${r.m15 >= 0 ? 'طلعت' : 'نزلت'} ${Math.abs(r.m15).toFixed(1)}%`;
+    $('rdWho').className = 'big ' + (r.buy > .53 ? 'g' : r.buy < .47 ? 'r' : ''); $('rdWho').textContent = who; document.querySelector('#rdBar i').style.width = (r.buy * 100).toFixed(0) + '%'; $('rdFlow').textContent = `شراء ${(r.buy * 100).toFixed(0)}% · ${r.n5 >= 0 ? 'دخل' : 'خرج'} صافي ${usd(r.n5)}`;
+    $('rdDo').className = 'big ' + (r.sig > 0 ? 'g' : r.sig < 0 ? 'r' : r.act === 'استنى' ? '' : 'y'); $('rdDo').textContent = r.act; $('rdMap').textContent = r.tip + (r.res ? ` · القمة اللي فوق ${pf(r.res)} (${((r.res / r.c - 1) * 100).toFixed(1)}%)` : '') + (r.sup ? ` · القاع اللي تحت ${pf(r.sup)} (${((1 - r.sup / r.c) * 100).toFixed(1)}%)` : '');
+    const d = document.createElement('div'); d.className = cl; d.textContent = `${tm} | ${pf(r.o)} ← ${pf(r.c)} | ${dir}${flat ? '' : ' ' + Math.abs(r.mv).toFixed(1) + '%'} | ${r.n1 >= 0 ? 'دخل' : 'خرج'} ${usd(r.n1)} | ${r.act}`; $('rdLog').prepend(d); while ($('rdLog').children.length > 60) $('rdLog').lastChild.remove();
+    if (C.vo && Date.now() > RD.hold && Math.floor(r.t / 6e4 + 1) % C.ev === 0) { const nm = RD.sym.replace(/USDT$/, ''); RD.say(`${nm}. السعر ${sp(r.c)}. ${dir}${flat ? '' : ' ' + Math.abs(r.mv).toFixed(1) + ' في المية'}. ${who === 'متعادلين' ? 'البيع والشراء متعادلين' : who + ' أقوى'}. ${r.act}.`, `${nm}. ${sp(r.c)}. ${flat ? 'Flat' : (r.mv > 0 ? 'Up ' : 'Down ') + Math.abs(r.mv).toFixed(1) + ' percent'}. ${who === 'المشترين' ? 'Buyers stronger' : who === 'البياعين' ? 'Sellers stronger' : 'Balanced'}. ${r.en}.`); } };
+  RD.see = p => { if (!C.on || RD.key !== st.sym + st.mkt || !(p > 0)) return; RD.px = p; for (const v of RD.lv || []) { const s = p >= v ? 1 : -1; if (RD.side[v] && RD.side[v] !== s) RD.fire('L' + v, s > 0 ? `وصلت ${v} طالعة` : `وصلت ${v} نازلة`, `Reached ${v}`, '#b45309', 12e4); RD.side[v] = s; } };
+  RD.tick = async () => { if (!C.on || RD.busy || document.documentElement.classList.contains('locked') || !st.bars.length) return; const key = st.sym + st.mkt; if (key !== RD.key) { Object.assign(RD, { key, sym: st.sym, reps: [], last: 0, side: {}, cool: {} }); clearAl(); $('rdLog').textContent = ''; $('rdSym').textContent = st.sym; $('rdNow').textContent = 'بيجهز…'; $('rdFrom').textContent = $('rdFlow').textContent = $('rdMap').textContent = ''; $('rdWho').textContent = $('rdDo').textContent = '—'; RD.lv = lvs(); $('rdLv').value = RD.lv.join(', '); }
+    RD.see(st.price);
+    if (Date.now() - RD.last < 60000 + 1500) return; RD.busy = 1; try { const [a, b] = await Promise.all(['1m&limit=62', '5m&limit=150'].map(q => getJ(`${base()}/klines?symbol=${encodeURIComponent(st.sym)}&interval=${q}`))); if (key !== st.sym + st.mkt || a.length < 30 || b.length < 60) return; const r = RD.read(a.filter(x => x[6] < Date.now()), b); if (r.t + 6e4 <= RD.last) return; RD.last = r.t + 6e4; RD.reps.push(r); if (RD.reps.length > 240) RD.reps.shift();
+      if (r.sig) RD.fire('S' + r.sig, r.act + '. ' + r.tip, r.en, r.sig > 0 ? '#047857' : '#b91c1c'); else if (r.spike) RD.fire('V', (r.n1 > 0 ? 'سيولة دخلت ' : 'سيولة خرجت ') + usd(r.n1) + ' في دقيقة', r.n1 > 0 ? 'Big buying' : 'Big selling', r.n1 > 0 ? '#047857' : '#b91c1c', 3e5); draw(r); note(); RD.err = null; } catch (e) { RD.err = String(e); $('rdNote').textContent = 'التقرير مش عارف يوصل لـ Binance، بيحاول تاني.'; } finally { RD.busy = 0; } };
+  $('rdOn').onclick = tog('on'); $('rdVo').onclick = tog('vo'); $('rdSi').onclick = tog('si'); $('rdEv').onchange = e => { C.ev = +e.target.value; store.set('tr_rd', C); };
+  $('rdTest').onclick = async () => { const ok = await RD.siren(1.5); setTimeout(() => RD.say('المذيع شغال', 'Reader is on'), 1700); note(); if (!ok) $('rdNote').textContent = 'المتصفح مانع الصوت. افتح صوت التاب وجرّب تاني.'; };
+  $('rdLvS').onclick = () => { const o = lvAll(), v = [...new Set($('rdLv').value.split(/[,،\s]+/).map(Number).filter(x => x > 0))].slice(0, 12); if (v.length) o[RD.sym || st.sym] = v; else delete o[RD.sym || st.sym]; store.set('tr_rdlv', o); RD.side = {}; RD.lv = v; $('rdLv').value = v.join(', '); toast(v.length ? 'اتحفظ، هيزن عند ' + v.join(' و') : 'اتمسحت الأسعار'); };
+  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = note; addEventListener('pointerdown', () => setTimeout(note, 50)); btns(); setInterval(RD.tick, 2000); }
+
 loadSymbols(); loadFng(); load();
 }
-
 </script>
 </body>
 </html>
